@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Abhista Chakraborty — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0f1e;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --accent: #3b82f6;
+    --accent2: #06b6d4;
+    --text: #f0f4ff;
+    --muted: #8892a4;
+    --border: rgba(255,255,255,0.08);
+    --serif: 'DM Serif Display', serif;
+    --sans: 'Outfit', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,15,30,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo { font-family: var(--serif); font-size: 20px; color: var(--accent); }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .hero { min-height: 92vh; display: flex; align-items: center; padding: 4rem 3rem; position: relative; overflow: hidden; }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 70% 40%, rgba(59,130,246,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(6,182,212,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 60% 40%, black 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; max-width: 700px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 100px; padding: 4px 14px;
+    font-size: 12px; font-family: var(--mono); color: var(--accent); margin-bottom: 1.5rem;
+  }
+  .hero-tag::before { content:''; display:block; width:6px; height:6px; border-radius:50%; background:var(--accent); animation: blink 1.4s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+  .hero h1 { font-family: var(--serif); font-size: clamp(2.4rem,5vw,3.6rem); line-height: 1.15; margin-bottom: 0.5rem; }
+  .hero h1 span { color: var(--accent); }
+  .hero-tagline { font-size: 15px; color: var(--muted); font-family: var(--mono); margin-bottom: 1.5rem; letter-spacing: 0.03em; }
+  .hero p { color: #b0bcd4; font-size: 16px; max-width: 580px; line-height: 1.75; margin-bottom: 2rem; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 500; font-family: var(--sans); cursor: pointer; text-decoration: none; transition: all 0.2s; }
+  .btn-primary { background: var(--accent); color: #fff; border: none; }
+  .btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+  section { padding: 5rem 3rem; max-width: 900px; margin: 0 auto; }
+  .section-label { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .section-title { font-family: var(--serif); font-size: clamp(1.8rem,3vw,2.4rem); margin-bottom: 2.5rem; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0 3rem; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+  .skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; transition: border-color 0.2s, transform 0.2s; }
+  .skill-card:hover { border-color: rgba(59,130,246,0.35); transform: translateY(-2px); }
+  .skill-card-title { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent2); font-family: var(--mono); margin-bottom: 0.75rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 3px 10px; font-size: 12px; color: #b0bcd4; font-family: var(--mono); }
+  .projects-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem 2rem; position: relative; overflow: hidden; transition: border-color 0.25s, transform 0.2s; }
+  .project-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background: linear-gradient(180deg, var(--accent), var(--accent2)); border-radius: 3px 0 0 3px; }
+  .project-card:hover { border-color: rgba(59,130,246,0.3); transform: translateX(3px); }
+  .project-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem; }
+  .project-name { font-family: var(--serif); font-size: 1.35rem; }
+  .project-badge { background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.25); border-radius: 100px; padding: 2px 12px; font-size: 11px; font-family: var(--mono); color: var(--accent2); }
+  .project-desc { color: #8892a4; font-size: 14px; line-height: 1.7; margin-bottom: 1rem; padding-left: 1.2rem; }
+  .project-desc li { margin: 4px 0; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack-tag { background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.2); border-radius: 6px; padding: 3px 10px; font-size: 12px; color: #7ea9f5; font-family: var(--mono); }
+  .edu-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem 2rem; display: flex; gap: 1.5rem; align-items: flex-start; }
+  .edu-icon { width: 48px; height: 48px; border-radius: 10px; background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.25); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .edu-name { font-size: 17px; font-weight: 500; margin-bottom: 4px; }
+  .edu-degree { color: var(--muted); font-size: 14px; }
+  .edu-year { display: inline-block; margin-top: 8px; font-size: 12px; font-family: var(--mono); color: var(--accent); background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.2); border-radius: 6px; padding: 2px 10px; }
+  .cert-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem 2rem; display: flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--text); transition: border-color 0.2s, transform 0.2s; }
+  .cert-card:hover { border-color: rgba(59,130,246,0.35); transform: translateY(-2px); }
+  .cert-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(234,179,8,0.1); border: 1px solid rgba(234,179,8,0.25); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .cert-name { font-size: 15px; font-weight: 500; margin-bottom: 2px; }
+  .cert-sub { font-size: 13px; color: var(--muted); }
+  .hobby-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; }
+  .hobby-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; text-align: center; font-size: 13px; color: var(--muted); transition: border-color 0.2s, color 0.2s; }
+  .hobby-card:hover { border-color: rgba(6,182,212,0.3); color: var(--text); }
+  .hobby-icon { font-size: 26px; display: block; margin-bottom: 8px; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link { display: flex; align-items: center; gap: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.5rem; text-decoration: none; color: var(--text); transition: border-color 0.2s, transform 0.15s; }
+  .contact-link:hover { border-color: rgba(59,130,246,0.35); transform: translateX(4px); }
+  .contact-icon { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .contact-icon.email { background: rgba(239,68,68,0.1); }
+  .contact-icon.linkedin { background: rgba(59,130,246,0.1); }
+  .contact-icon.github { background: rgba(139,92,246,0.1); }
+  .contact-label { font-size: 12px; color: var(--muted); margin-bottom: 2px; font-family: var(--mono); }
+  .contact-val { font-size: 14px; font-weight: 500; }
+  footer { text-align: center; padding: 2.5rem; font-size: 12px; color: var(--muted); font-family: var(--mono); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Abhista.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero" id="about">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for Opportunities</div>
+    <h1>Abhista<br><span>Chakraborty</span></h1>
+    <p class="hero-tagline">Aspiring Backend Developer · DSA Learner · Trading Enthusiast</p>
+    <p>Computer Science student at SRM Institute of Science and Technology, passionate about backend development and problem solving through Data Structures & Algorithms. Building strong foundations in Java, SQL, and system design while preparing for GATE.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects →</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<section id="skills">
+  <div class="section-label">// what I know</div>
+  <div class="section-title">Skills & Technologies</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-title">Languages</div>
+      <div class="skill-tags">
+        <span class="tag">Java</span><span class="tag">OOP</span><span class="tag">Collections</span><span class="tag">C</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Core Concepts</div>
+      <div class="skill-tags">
+        <span class="tag">DSA</span><span class="tag">OOP</span><span class="tag">Problem Solving</span><span class="tag">Logical Thinking</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Backend (Learning)</div>
+      <div class="skill-tags">
+        <span class="tag">Spring Boot</span><span class="tag">REST APIs</span><span class="tag">SQL</span><span class="tag">JWT Auth</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Tools & Planned</div>
+      <div class="skill-tags">
+        <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Docker*</span><span class="tag">CI/CD*</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Other</div>
+      <div class="skill-tags">
+        <span class="tag">Trading Basics</span><span class="tag">Forex</span><span class="tag">Algo Trading</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<section id="projects">
+  <div class="section-label">// what I've built</div>
+  <div class="section-title">Projects</div>
+  <div class="projects-list">
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-name">SaaS POS System</div>
+        <span class="project-badge">Backend</span>
+      </div>
+      <ul class="project-desc">
+        <li>Multi-tenant SaaS-based Point of Sale system for retail/store operations</li>
+        <li>Features: product management, billing, inventory tracking, role-based access (Admin / Store Manager)</li>
+        <li>Designed APIs to handle multiple stores under a single platform</li>
+        <li>Implemented JWT authentication and secure data handling</li>
+      </ul>
+      <div class="project-stack">
+        <span class="stack-tag">Java</span><span class="stack-tag">Spring Boot</span><span class="stack-tag">MySQL</span><span class="stack-tag">REST APIs</span><span class="stack-tag">JWT</span><span class="stack-tag">Docker*</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-name">Fitness Microservices App</div>
+        <span class="project-badge">Microservices</span>
+      </div>
+      <ul class="project-desc">
+        <li>Microservices-based fitness management system</li>
+        <li>Services: user management, workout tracking, progress monitoring</li>
+        <li>Implemented service-to-service communication and modular architecture</li>
+        <li>Designed scalable backend using microservices principles</li>
+      </ul>
+      <div class="project-stack">
+        <span class="stack-tag">Java</span><span class="stack-tag">Spring Boot</span><span class="stack-tag">Microservices</span><span class="stack-tag">REST APIs</span><span class="stack-tag">Docker*</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<section id="education">
+  <div class="section-label">// where I study</div>
+  <div class="section-title">Education</div>
+  <div class="edu-card">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-name">SRM Institute of Science and Technology</div>
+      <div class="edu-degree">B.Tech in Computer Science · Kattankulathur Campus</div>
+      <span class="edu-year">2024 – 2028 (Expected)</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<section id="certifications">
+  <div class="section-label">// credentials</div>
+  <div class="section-title">Certifications</div>
+  <a href="https://www.udemy.com/certificate/UC-7b7ca15e-1431-4863-bec4-1799c61f4ea1/" class="cert-card" target="_blank">
+    <div class="cert-icon">🏅</div>
+    <div>
+      <div class="cert-name">Udemy Certification</div>
+      <div class="cert-sub">View Certificate → udemy.com</div>
+    </div>
+  </a>
+</section>
+
+<hr class="divider"/>
+
+<section id="hobbies">
+  <div class="section-label">// beyond the screen</div>
+  <div class="section-title">Interests & Hobbies</div>
+  <div class="hobby-grid">
+    <div class="hobby-card"><span class="hobby-icon">🎸</span>Guitar</div>
+    <div class="hobby-card"><span class="hobby-icon">🎨</span>Painting</div>
+    <div class="hobby-card"><span class="hobby-icon">🏋️</span>Fitness / Gym</div>
+    <div class="hobby-card"><span class="hobby-icon">📈</span>Trading & Forex</div>
+    <div class="hobby-card"><span class="hobby-icon">🤖</span>Algo Trading</div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<section id="contact">
+  <div class="section-label">// let's connect</div>
+  <div class="section-title">Get In Touch</div>
+  <div class="contact-links">
+    <a href="mailto:abhistachakraborty15@gmail.com" class="contact-link">
+      <div class="contact-icon email">📧</div>
+      <div><div class="contact-label">Email</div><div class="contact-val">abhistachakraborty15@gmail.com</div></div>
+    </a>
+    <a href="https://www.linkedin.com/in/abhista-chakraborty-b47029321/" class="contact-link" target="_blank">
+      <div class="contact-icon linkedin">💼</div>
+      <div><div class="contact-label">LinkedIn</div><div class="contact-val">abhista-chakraborty-b47029321</div></div>
+    </a>
+    <a href="https://github.com/Abhista-111005" class="contact-link" target="_blank">
+      <div class="contact-icon github">💻</div>
+      <div><div class="contact-label">GitHub</div><div class="contact-val">Abhista-111005</div></div>
+    </a>
+  </div>
+</section>
+
+<footer>Built with ♥ · Abhista Chakraborty · 2025</footer>
+
+</body>
+</html>
